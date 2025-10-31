@@ -1,0 +1,38 @@
+[Unit]
+Description=Document Parse API Service
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/aicar-llm/document-parse/document_parse_sk/backend
+Environment=PATH=/home/ubuntu/aicar-llm/document-parse/document_parse_sk/backend/venv/bin
+ExecStart=/home/ubuntu/aicar-llm/document-parse/document_parse_sk/backend/venv/bin/python /home/ubuntu/aicar-llm/document-parse/document_parse_sk/backend/run.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=document-parse-api
+
+# 환경 변수 설정 (필요시 수정)
+Environment=DEBUG=false
+Environment=UPSTAGE_API_KEY=your-api-key-here
+Environment=OLLAMA_BASE_URL=http://localhost:11434
+Environment=LLM_MODEL_NAME=llama3.3:latest
+Environment=EMBEDDING_MODEL_NAME=intfloat/multilingual-e5-large
+
+# 보안 설정
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/home/ubuntu/aicar-llm/document-parse/document_parse_sk/backend/data
+
+[Install]
+WantedBy=multi-user.target
+
+
+
+

@@ -1,0 +1,15 @@
+pandas
+openai
+requests
+fastapi
+uvicorn
+python-multipart
+beautifulsoup4
+faiss-cpu
+langchain
+langchain-community
+numpy
+pydantic
+python-docx
+openpyxl
+beautifulsoup4
